@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Dọn Về Phòng Trọ Mới</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
+    min-height: 100vh;
+    padding: 24px 16px;
+    color: #1f2937;
+    line-height: 1.6;
+  }
+  .container { max-width: 920px; margin: 0 auto; }
+
+  header {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #fff7ed;
+    padding: 32px 28px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "🏮";
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 90px;
+    opacity: 0.15;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+  header p { font-size: 15px; opacity: 0.95; }
+
+  .progress-wrap {
+    background: #fff;
+    padding: 20px 28px;
+    border-bottom: 2px solid #fef3c7;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .progress-bar {
+    height: 12px;
+    background: #fef3c7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #dc2626, #f59e0b);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  main {
+    background: #fff;
+    border-radius: 0 0 20px 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  .section {
+    margin-bottom: 36px;
+  }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #fde68a;
+  }
+  .section-icon {
+    font-size: 28px;
+    width: 48px;
+    height: 48px;
+    background: #fef3c7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #b91c1c;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+
+  .group-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #92400e;
+    margin: 18px 0 10px 0;
+    padding-left: 8px;
+    border-left: 4px solid #f59e0b;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: #fafafa;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .item:hover {
+    background: #fef3c7;
+    border-color: #fde68a;
+  }
+  .item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: #dc2626;
+    flex-shrink: 0;
+  }
+  .item label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 14.5px;
+    user-select: none;
+  }
+  .item.done label {
+    text-decoration: line-through;
+    color: #9ca3af;
+  }
+  .item .price {
+    font-size: 12.5px;
+    color: #059669;
+    font-weight: 600;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .item .note {
+    display: block;
+    font-size: 12.5px;
+    color: #6b7280;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .info-box {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-left: 4px solid #f59e0b;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .info-box strong { color: #b91c1c; }
+
+  .van-khan {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #451a03;
+  }
+  .van-khan h4 {
+    color: #b91c1c;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .van-khan p { margin-bottom: 8px; }
+  .van-khan em { color: #92400e; }
+
+  .total-box {
+    background: linear-gradient(135deg, #dc2626, #f59e0b);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .total-box .label { font-size: 14px; opacity: 0.9; }
+  .total-box .amount { font-size: 24px; font-weight: 800; }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #dc2626;
+    color: white;
+  }
+  .btn-primary:hover { background: #b91c1c; transform: translateY(-1px); }
+  .btn-secondary {
+    background: #f3f4f6;
+    color: #1f2937;
+  }
+  .btn-secondary:hover { background: #e5e7eb; }
+
+  .tip {
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    color: #064e3b;
+  }
+  .tip strong { color: #047857; }
+
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    color: #92400e;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 22px; }
+    main { padding: 20px 16px; }
+    .section-icon { width: 40px; height: 40px; font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🏠 Checklist Về Phòng Trọ Mới</h1>
+    <p>Cho 2 người · Ngân sách 5–10 triệu · Cúng nhập trạch đầy đủ</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="progressText">Tiến độ: 0/0</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- SECTION 1: CÚNG NHẬP TRẠCH -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon">🙏</div>
+        <div>
+          <h2>1. Cúng Nhập Trạch (Lễ Về Nhà Mới)</h2>
+          <div class="section-sub">Báo cáo Thổ Công – Thần Linh – Gia Tiên để xin phép an cư</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>⏰ Chọn ngày giờ:</strong> Nên chọn ngày hoàng đạo, hợp tuổi gia chủ. Giờ tốt thường là buổi sáng (7–11h) hoặc chiều mát (13–17h). Tránh giờ Tam Nương (mùng 3, 7, 13, 18, 22, 27 âm lịch).
+      </div>
+
+      <div class="group-title">🛒 Mâm cúng đầy đủ (cần chuẩn bị)</div>
+      <div class="item"><input type="checkbox" id="c1"><label for="c1">Mâm ngũ quả (5 loại trái cây tươi: chuối, mãng cầu, đu đủ, xoài, dừa...) <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="c2"><label for="c2">Hoa tươi (hoa cúc vàng, hoa đồng tiền hoặc hoa lay-ơn) <span class="price">~50k</span></label></div>
+      <div class="item"><input type="checkbox" id="c3"><label for="c3">Nhang (hương) thơm, 1 bó <span class="price">~20k</span></label></div>
+      <div class="item"><input type="checkbox" id="c4"><label for="c4">Đèn cầy (nến) đỏ – 1 cặp <span class="price">~20k</span></label></div>
+      <div class="item"><input type="checkbox" id="c5"><label for="c5">Trầu cau – 3 lá trầu + 3 quả cau <span class="price">~30k</span></label></div>
+      <div class="item"><input type="checkbox" id="c6"><label for="c6">Trà, rượu trắng, nước lọc – mỗi loại 3 chén nhỏ <span class="price">~50k</span></label></div>
+      <div class="item"><input type="checkbox" id="c7"><label for="c7">Gạo, muối – mỗi thứ 1 đĩa nhỏ <span class="price">~20k</span></label></div>
+      <div class="item"><input type="checkbox" id="c8"><label for="c8">Tam sên: 1 miếng thịt luộc + 1 quả trứng luộc + 1 con tôm/cua luộc <span class="price">~80k</span></label></div>
+      <div class="item"><input type="checkbox" id="c9"><label for="c9">Xôi gấc đỏ (hoặc xôi đậu xanh) – 1 đĩa <span class="price">~50k</span></label></div>
+      <div class="item"><input type="checkbox" id="c10"><label for="c10">Gà luộc nguyên con (gà trống tơ, ngậm hoa hồng) <span class="price">~250k</span></label></div>
+      <div class="item"><input type="checkbox" id="c11"><label for="c11">Bánh kẹo, chè ngọt <span class="price">~50k</span></label></div>
+      <div class="item"><input type="checkbox" id="c12"><label for="c12">Vàng mã (tiền vàng, quần áo giấy, ngựa giấy nếu có) <span class="price">~100k</span></label></div>
+      <div class="item"><input type="checkbox" id="c13"><label for="c13">Bài văn khấn (in sẵn hoặc viết tay) <span class="price">~5k</span></label></div>
+
+      <div class="group-title">📋 Trình tự thực hiện</div>
+      <div class="item"><input type="checkbox" id="c14"><label for="c14">Trước ngày cúng: lau dọn phòng sạch sẽ, mở cửa sổ thông thoáng</label></div>
+      <div class="item"><input type="checkbox" id="c15"><label for="c15">Vợ/chồng (gia chủ) cầm bát hương + bài vị bước vào phòng đầu tiên<span class="note">Người còn lại mang chiếu, gối, gạo, muối, tiền vào theo</span></label></div>
+      <div class="item"><input type="checkbox" id="c16"><label for="c16">Bật đèn sáng toàn bộ phòng, mở mọi cửa và vòi nước (tượng trưng cho sự khai thông, sinh khí)</label></div>
+      <div class="item"><input type="checkbox" id="c17"><label for="c17">Bày mâm cúng giữa phòng khách (hoặc nơi trang trọng nhất), hướng ra cửa chính</label></div>
+      <div class="item"><input type="checkbox" id="c18"><label for="c18">Thắp nhang, đèn cầy, đọc văn khấn (xem dưới)</label></div>
+      <div class="item"><input type="checkbox" id="c19"><label for="c19">Đợi nhang cháy 2/3 thì hóa vàng mã, rải gạo muối ra cửa</label></div>
+      <div class="item"><input type="checkbox" id="c20"><label for="c20">Nấu một nồi nước sôi trên bếp mới (tượng trưng cho cuộc sống sung túc, ấm no)</label></div>
+      <div class="item"><input type="checkbox" id="c21"><label for="c21">Ngủ lại đêm đầu tiên ở phòng mới (rất quan trọng – không nên bỏ qua)</label></div>
+
+      <div class="van-khan">
+        <h4>📜 Văn khấn nhập trạch (bản rút gọn)</h4>
+        <p><em>Nam mô A Di Đà Phật! (3 lần)</em></p>
+        <p>Con kính lạy chín phương Trời, mười phương Chư Phật, Chư Phật mười phương.</p>
+        <p>Con kính lạy Hoàng Thiên Hậu Thổ chư vị Tôn thần.</p>
+        <p>Con kính lạy Quan Đương niên, Quan Đương cảnh, Thổ Công, Thổ Địa, Long Mạch Tôn thần và các vị Thần linh cai quản trong khu vực này.</p>
+        <p>Hôm nay là ngày... tháng... năm..., tín chủ con là: <strong>[Họ tên]</strong>, sinh năm: <strong>[năm sinh]</strong>, cùng với <strong>[tên vợ/chồng]</strong>.</p>
+        <p>Chúng con thành tâm sửa biện hương hoa lễ vật, kính dâng lên trước án. Nay chúng con mới chuyển đến phòng trọ tại địa chỉ: <strong>[địa chỉ]</strong>, xin được phép cư ngụ nơi đây.</p>
+        <p>Cúi xin chư vị Tôn thần thương xót tín chủ, giáng lâm trước án, chứng giám lòng thành, thụ hưởng lễ vật, phù trì cho chúng con và mọi thành viên trong gia đình được mạnh khoẻ, bình an, công việc hanh thông, tài lộc dồi dào, vạn sự như ý.</p>
+        <p>Chúng con lễ bạc tâm thành, cúi xin chứng giám.</p>
+        <p><em>Nam mô A Di Đà Phật! (3 lần, vái 3 vái)</em></p>
+      </div>
+
+      <div class="tip">
+        💡 <strong>Mẹo:</strong> Nhớ mang theo một ít muối, gạo, tiền (lẻ và mặt) trong túi áo khi bước vào phòng lần đầu – tượng trưng cho việc mang "của" vào nhà.
+      </div>
+    </section>
+
+    <!-- SECTION 2: DỌN DẸP & VỆ SINH -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon">🧹</div>
+        <div>
+          <h2>2. Dọn Dẹp & Vệ Sinh Phòng (Trước khi cúng)</h2>
+          <div class="section-sub">Làm sạch hoàn toàn phòng trước khi chuyển đồ vào</div>
+        </div>
+      </div>
+      <div class="item"><input type="checkbox" id="d1"><label for="d1">Quét, lau toàn bộ sàn nhà (dùng nước lau sàn có mùi thơm)</label></div>
+      <div class="item"><input type="checkbox" id="d2"><label for="d2">Lau cửa sổ, cửa ra vào, gương, tủ kính</label></div>
+      <div class="item"><input type="checkbox" id="d3"><label for="d3">Vệ sinh nhà vệ sinh: bồn cầu, lavabo, vòi sen<span class="note">Dùng nước tẩy bồn cầu + bàn chải cứng</span></label></div>
+      <div class="item"><input type="checkbox" id="d4"><label for="d4">Lau sạch khu vực bếp, kệ bếp, bồn rửa chén</label></div>
+      <div class="item"><input type="checkbox" id="d5"><label for="d5">Giặt rèm cửa (nếu có sẵn) hoặc thay rèm mới</label></div>
+      <div class="item"><input type="checkbox" id="d6"><label for="d6">Lau quạt máy, máy lạnh, đèn trần</label></div>
+      <div class="item"><input type="checkbox" id="d7"><label for="d7">Xịt khử mùi, đốt tinh dầu / nến thơm khử khí cũ</label></div>
+      <div class="item"><input type="checkbox" id="d8"><label for="d8">Kiểm tra ổ điện, vòi nước, bồn cầu có rò rỉ không<span class="note">Báo chủ trọ sửa NGAY nếu phát hiện sự cố</span></label></div>
+    </section>
+
+    <!-- SECTION 3: ĐỒ CẦN MUA -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon">🛍️</div>
+        <div>
+          <h2>3. Danh Sách Đồ Cần Mua</h2>
+          <div class="section-sub">Cho 2 người · Ngân sách 5–10 triệu · Đã có giường, tủ, bếp, WC</div>
+        </div>
+      </div>
+
+      <div class="group-title">🛏️ Phòng ngủ</div>
+      <div class="item"><input type="checkbox" id="m1"><label for="m1">Nệm/đệm (1m6 × 2m) hoặc topper trải giường <span class="price">~1.500k</span></label></div>
+      <div class="item"><input type="checkbox" id="m2"><label for="m2">Ga giường, vỏ gối, chăn mỏng (bộ 5 món) <span class="price">~400k</span></label></div>
+      <div class="item"><input type="checkbox" id="m3"><label for="m3">Gối ngủ × 2, gối ôm × 1 <span class="price">~250k</span></label></div>
+      <div class="item"><input type="checkbox" id="m4"><label for="m4">Chăn dày (mùa lạnh) hoặc mền mỏng <span class="price">~350k</span></label></div>
+      <div class="item"><input type="checkbox" id="m5"><label for="m5">Móc treo quần áo (1 bộ 20 cái) <span class="price">~80k</span></label></div>
+      <div class="item"><input type="checkbox" id="m6"><label for="m6">Đèn ngủ / đèn bàn <span class="price">~150k</span></label></div>
+
+      <div class="group-title">🍳 Nhà bếp</div>
+      <div class="item"><input type="checkbox" id="b1"><label for="b1">Bếp gas mini / bếp điện từ (nếu chưa có) <span class="price">~500k</span></label></div>
+      <div class="item"><input type="checkbox" id="b2"><label for="b2">Bình gas + dây gas (nếu dùng bếp gas) <span class="price">~350k</span></label></div>
+      <div class="item"><input type="checkbox" id="b3"><label for="b3">Nồi cơm điện (1.2L cho 2 người) <span class="price">~500k</span></label></div>
+      <div class="item"><input type="checkbox" id="b4"><label for="b4">Bộ nồi inox/chống dính (2-3 cái) <span class="price">~400k</span></label></div>
+      <div class="item"><input type="checkbox" id="b5"><label for="b5">Chảo chống dính cỡ vừa <span class="price">~200k</span></label></div>
+      <div class="item"><input type="checkbox" id="b6"><label for="b6">Dao + thớt + kéo bếp <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="b7"><label for="b7">Đũa, muỗng, nĩa (bộ inox 4-6 đôi) <span class="price">~100k</span></label></div>
+      <div class="item"><input type="checkbox" id="b8"><label for="b8">Chén dĩa (bộ 6 chén + 6 dĩa) <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="b9"><label for="b9">Ly uống nước × 4, ly cà phê × 2 <span class="price">~100k</span></label></div>
+      <div class="item"><input type="checkbox" id="b10"><label for="b10">Hộp đựng thực phẩm (3-5 hộp nhựa/thủy tinh) <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="b11"><label for="b11">Bình đun siêu tốc <span class="price">~200k</span></label></div>
+      <div class="item"><input type="checkbox" id="b12"><label for="b12">Gia vị cơ bản: muối, đường, nước mắm, dầu ăn, hạt nêm, tiêu, tỏi <span class="price">~250k</span></label></div>
+      <div class="item"><input type="checkbox" id="b13"><label for="b13">Nước rửa chén + miếng rửa + khăn lau <span class="price">~80k</span></label></div>
+      <div class="item"><input type="checkbox" id="b14"><label for="b14">Thùng rác có nắp + túi rác cuộn <span class="price">~120k</span></label></div>
+
+      <div class="group-title">🚿 Phòng tắm & Vệ sinh</div>
+      <div class="item"><input type="checkbox" id="t1"><label for="t1">Khăn tắm × 2, khăn mặt × 2 <span class="price">~200k</span></label></div>
+      <div class="item"><input type="checkbox" id="t2"><label for="t2">Bàn chải + kem đánh răng (cá nhân riêng) <span class="price">~80k</span></label></div>
+      <div class="item"><input type="checkbox" id="t3"><label for="t3">Dầu gội, sữa tắm, sữa rửa mặt <span class="price">~300k</span></label></div>
+      <div class="item"><input type="checkbox" id="t4"><label for="t4">Giấy vệ sinh (lốc lớn) + giấy ăn <span class="price">~100k</span></label></div>
+      <div class="item"><input type="checkbox" id="t5"><label for="t5">Móc treo trong WC, kệ đựng đồ tắm <span class="price">~120k</span></label></div>
+      <div class="item"><input type="checkbox" id="t6"><label for="t6">Thảm chùi chân, thảm trải WC <span class="price">~80k</span></label></div>
+      <div class="item"><input type="checkbox" id="t7"><label for="t7">Bột giặt + nước xả vải <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="t8"><label for="t8">Móc phơi quần áo, dây phơi (nếu cần) <span class="price">~100k</span></label></div>
+
+      <div class="group-title">🧰 Dọn dẹp & Sinh hoạt</div>
+      <div class="item"><input type="checkbox" id="s1"><label for="s1">Chổi + ki hốt rác + cây lau nhà <span class="price">~180k</span></label></div>
+      <div class="item"><input type="checkbox" id="s2"><label for="s2">Nước lau sàn, nước tẩy nhà tắm, nước lau kính <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="s3"><label for="s3">Quạt máy (nếu phòng chưa có) <span class="price">~500k</span></label></div>
+      <div class="item"><input type="checkbox" id="s4"><label for="s4">Ổ cắm điện đa năng, dây nối dài <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="s5"><label for="s5">Đèn pin, bộ tủ thuốc cơ bản (băng cá nhân, dầu gió, panadol) <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="s6"><label for="s6">Bình xịt côn trùng + bẫy chuột (nếu cần) <span class="price">~100k</span></label></div>
+      <div class="item"><input type="checkbox" id="s7"><label for="s7">Khoá cửa phụ / chốt an toàn (nếu khoá yếu) <span class="price">~150k</span></label></div>
+      <div class="item"><input type="checkbox" id="s8"><label for="s8">Cây xanh nhỏ trang trí (lưỡi hổ, kim tiền – hợp phong thuỷ) <span class="price">~150k</span></label></div>
+    </section>
+
+    <!-- SECTION 4: GIẤY TỜ & THỦ TỤC -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon">📄</div>
+        <div>
+          <h2>4. Giấy Tờ & Thủ Tục</h2>
+          <div class="section-sub">Đừng quên những việc quan trọng này</div>
+        </div>
+      </div>
+      <div class="item"><input type="checkbox" id="g1"><label for="g1">Ký hợp đồng thuê trọ rõ ràng (giá, thời hạn, điện nước, cọc)<span class="note">Giữ 1 bản, chủ trọ giữ 1 bản</span></label></div>
+      <div class="item"><input type="checkbox" id="g2"><label for="g2">Chụp ảnh hiện trạng phòng (tường, nội thất sẵn có) ngày nhận phòng<span class="note">Tránh tranh chấp khi trả phòng</span></label></div>
+      <div class="item"><input type="checkbox" id="g3"><label for="g3">Ghi số điện, số nước ngày nhận phòng (có chủ trọ ký xác nhận)</label></div>
+      <div class="item"><input type="checkbox" id="g4"><label for="g4">Đăng ký tạm trú tại công an phường (mang CCCD + hợp đồng)<span class="note">Bắt buộc nếu ở từ 30 ngày trở lên</span></label></div>
+      <div class="item"><input type="checkbox" id="g5"><label for="g5">Cập nhật địa chỉ mới: ngân hàng, ví điện tử, shipper, app giao hàng</label></div>
+      <div class="item"><input type="checkbox" id="g6"><label for="g6">Lưu số điện thoại chủ trọ, bảo vệ, hàng xóm thân thiện</label></div>
+      <div class="item"><input type="checkbox" id="g7"><label for="g7">Đăng ký WiFi/Internet (nếu chưa có sẵn)</label></div>
+      <div class="item"><input type="checkbox" id="g8"><label for="g8">Tìm hiểu chợ, siêu thị, bệnh viện, ATM gần nhất</label></div>
+    </section>
+
+    <!-- SECTION 5: VIỆC NÊN LÀM TRONG TUẦN ĐẦU -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-icon">✨</div>
+        <div>
+          <h2>5. Việc Nên Làm Trong Tuần Đầu</h2>
+          <div class="section-sub">Ổn định cuộc sống và mang lại may mắn</div>
+        </div>
+      </div>
+      <div class="item"><input type="checkbox" id="w1"><label for="w1">Nấu bữa cơm đầu tiên ở nhà mới – ăn cùng nhau<span class="note">Theo quan niệm: bữa cơm đầu càng đầm ấm, tổ ấm càng thuận hòa</span></label></div>
+      <div class="item"><input type="checkbox" id="w2"><label for="w2">Mời bạn bè / người thân đến chơi (tân gia nhỏ)</label></div>
+      <div class="item"><input type="checkbox" id="w3"><label for="w3">Sắp xếp đồ đạc theo phong thuỷ: giường không đối cửa, bếp không đối WC</label></div>
+      <div class="item"><input type="checkbox" id="w4"><label for="w4">Đặt cây xanh ở góc đông – nam (tài lộc) hoặc cửa sổ</label></div>
+      <div class="item"><input type="checkbox" id="w5"><label for="w5">Treo tranh ảnh, kỉ vật cá nhân – biến phòng thành "tổ ấm"</label></div>
+      <div class="item"><input type="checkbox" id="w6"><label for="w6">Lập ngân sách sinh hoạt hàng tháng (tiền nhà, ăn uống, điện nước)</label></div>
+      <div class="item"><input type="checkbox" id="w7"><label for="w7">Làm quen với hàng xóm bằng nụ cười / lời chào</label></div>
+    </section>
+
+    <!-- TỔNG CHI PHÍ -->
+    <div class="total-box">
+      <div>
+        <div class="label">💰 Ước tính tổng chi phí</div>
+        <div style="font-size:13px; opacity:0.85; margin-top:4px;">Mâm cúng (~875k) + Đồ dùng (~7.500k)</div>
+      </div>
+      <div class="amount">~8.4 triệu</div>
+    </div>
+
+    <div class="tip" style="margin-top:16px;">
+      💡 <strong>Tiết kiệm:</strong> Có thể mua đồ cũ tại chợ Nhật Tảo (TP.HCM) hoặc Facebook Marketplace để giảm 30-50% chi phí. Nồi, chảo, quạt, bếp gas cũ còn rất tốt nếu chọn kĩ.
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ In checklist</button>
+      <button class="btn btn-secondary" onclick="resetAll()">🔄 Reset tất cả</button>
+      <button class="btn btn-secondary" onclick="checkAll()">✅ Đánh dấu hết</button>
+    </div>
+
+  </main>
+
+  <footer>
+    Chúc bạn và người yêu an cư lạc nghiệp tại tổ ấm mới! 🏡❤️
+  </footer>
+</div>
+
+<script>
+  // ============================================================
+  // 🔐 ĐỔI MẬT KHẨU TẠI ĐÂY (sửa chữ giữa 2 dấu ngoặc kép)
+  const PASSWORD = "Viuochinhdep";
+  // ============================================================
+
+  (function gate() {
+    const KEY = 'tro_auth_ok';
+    if (sessionStorage.getItem(KEY) === '1') return;
+    document.body.style.display = 'none';
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:linear-gradient(135deg,#dc2626,#f59e0b);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:-apple-system,sans-serif;';
+    overlay.innerHTML = `
+      <div style="background:white;padding:40px 32px;border-radius:20px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+        <div style="font-size:48px;margin-bottom:8px;">🔐</div>
+        <h2 style="color:#b91c1c;margin-bottom:6px;font-size:22px;">Checklist Riêng Tư</h2>
+        <p style="color:#6b7280;font-size:14px;margin-bottom:20px;">Nhập mật khẩu để xem</p>
+        <input id="pwInput" type="password" placeholder="Mật khẩu..." style="width:100%;padding:12px 16px;border:2px solid #fde68a;border-radius:10px;font-size:15px;outline:none;margin-bottom:12px;" />
+        <button id="pwBtn" style="width:100%;padding:12px;background:#dc2626;color:white;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;">Vào trang</button>
+        <p id="pwErr" style="color:#dc2626;font-size:13px;margin-top:10px;display:none;">Sai mật khẩu, thử lại nhé</p>
+      </div>`;
+    document.documentElement.appendChild(overlay);
+    const input = overlay.querySelector('#pwInput');
+    const btn = overlay.querySelector('#pwBtn');
+    const err = overlay.querySelector('#pwErr');
+    const tryPw = () => {
+      if (input.value === PASSWORD) {
+        sessionStorage.setItem(KEY, '1');
+        overlay.remove();
+        document.body.style.display = '';
+      } else {
+        err.style.display = 'block';
+        input.value = '';
+        input.focus();
+      }
+    };
+    btn.onclick = tryPw;
+    input.onkeydown = (e) => { if (e.key === 'Enter') tryPw(); };
+    setTimeout(() => input.focus(), 100);
+  })();
+
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  const progressFill = document.getElementById('progressFill');
+  const progressText = document.getElementById('progressText');
+  const progressPercent = document.getElementById('progressPercent');
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = document.querySelectorAll('input[type="checkbox"]:checked').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    progressFill.style.width = pct + '%';
+    progressText.textContent = `Tiến độ: ${done}/${total}`;
+    progressPercent.textContent = pct + '%';
+  }
+
+  checkboxes.forEach(cb => {
+    // Try to restore from localStorage if available
+    try {
+      const saved = localStorage.getItem('chk_' + cb.id);
+      if (saved === '1') cb.checked = true;
+    } catch(e) {}
+    if (cb.checked) cb.closest('.item').classList.add('done');
+
+    cb.addEventListener('change', () => {
+      cb.closest('.item').classList.toggle('done', cb.checked);
+      try { localStorage.setItem('chk_' + cb.id, cb.checked ? '1' : '0'); } catch(e) {}
+      updateProgress();
+    });
+  });
+
+  // Allow clicking the whole row to toggle
+  document.querySelectorAll('.item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
+      const cb = item.querySelector('input[type="checkbox"]');
+      if (cb) { cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); }
+    });
+  });
+
+  function resetAll() {
+    if (!confirm('Xoá toàn bộ tiến độ đã check?')) return;
+    checkboxes.forEach(cb => { cb.checked = false; cb.closest('.item').classList.remove('done'); try{localStorage.removeItem('chk_'+cb.id);}catch(e){} });
+    updateProgress();
+  }
+  function checkAll() {
+    checkboxes.forEach(cb => { cb.checked = true; cb.closest('.item').classList.add('done'); try{localStorage.setItem('chk_'+cb.id,'1');}catch(e){} });
+    updateProgress();
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
